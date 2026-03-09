@@ -1,0 +1,107 @@
+<view class="profile-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-header">
+      <view class="avatar-section" bindtap="onEditProfile">
+        <view class="avatar">
+          <text wx:if="{{!userInfo.avatar}}">👤</text>
+          <image wx:else src="{{userInfo.avatar}}" mode="aspectFill" />
+        </view>
+        <view class="edit-badge">
+          <text>✏️</text>
+        </view>
+      </view>
+      <view class="user-meta">
+        <text class="user-name">{{userInfo.nickname}}</text>
+        <text class="user-phone">{{userInfo.phone}}</text>
+        <view class="level-badge">
+          <text class="level-icon">🏆</text>
+          <text class="level-text">LV.{{userInfo.level}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 经验进度条 -->
+    <view class="exp-section">
+      <view class="exp-header">
+        <text class="exp-title">升级进度</text>
+        <text class="exp-value">{{userInfo.exp}}/{{userInfo.nextLevelExp}}</text>
+      </view>
+      <view class="exp-bar">
+        <view class="exp-fill" style="width: {{(userInfo.exp / userInfo.nextLevelExp) * 100}}%"></view>
+      </view>
+      <text class="exp-tip">再获得 {{userInfo.nextLevelExp - userInfo.exp}} 经验即可升级</text>
+    </view>
+
+    <!-- 积分卡片 -->
+    <view class="points-card" bindtap="onMenuTap" data-path="/pages/points/points" data-name="我的积分">
+      <view class="points-icon">💎</view>
+      <view class="points-info">
+        <text class="points-label">我的积分</text>
+        <text class="points-value">{{points}}</text>
+      </view>
+      <text class="points-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.totalEssays}}</text>
+      <text class="stat-label">总作文</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.correctedEssays}}</text>
+      <text class="stat-label">已批改</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.avgScore}}</text>
+      <text class="stat-label">平均分</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.totalWords}}</text>
+      <text class="stat-label">总字数</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view 
+      class="menu-item"
+      wx:for="{{menuList}}"
+      wx:key="name"
+      data-path="{{item.path}}"
+      data-name="{{item.name}}"
+      bindtap="onMenuTap"
+    >
+      <view class="menu-icon">{{item.icon}}</view>
+      <view class="menu-content">
+        <text class="menu-name">{{item.name}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+      <view class="menu-extra">
+        <view wx:if="{{item.badge}}" class="menu-badge">{{item.badge}}</view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <custom-button
+      type="danger"
+      size="large"
+      block
+      text="退出登录"
+      bindtap="onLogout"
+    />
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>AI作文批改 v1.0.0</text>
+  </view>
+</view>

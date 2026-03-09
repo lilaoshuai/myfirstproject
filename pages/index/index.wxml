@@ -1,0 +1,125 @@
+<view class="index-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <view class="avatar">
+        <text class="avatar-text">👤</text>
+      </view>
+      <view class="user-meta">
+        <text class="user-name">{{userInfo ? userInfo.nickname : '游客用户'}}</text>
+        <text class="user-level">LV.{{Math.floor(points / 100) + 1}} 写作达人</text>
+      </view>
+    </view>
+    <view class="points-box">
+      <text class="points-icon">💎</text>
+      <text class="points-num">{{points}}</text>
+      <text class="points-label">积分</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作区 -->
+  <view class="quick-actions">
+    <view class="action-title">快捷操作</view>
+    <view class="action-grid">
+      <!-- 上传作文 -->
+      <view class="action-item" bindtap="onUpload">
+        <view class="action-icon upload">
+          <text class="icon-text">📝</text>
+        </view>
+        <text class="action-name">上传作文</text>
+        <text class="action-desc">支持文档/拍照</text>
+      </view>
+
+      <!-- 历史查看 -->
+      <view class="action-item" bindtap="onHistory">
+        <view class="action-icon history">
+          <text class="icon-text">📚</text>
+        </view>
+        <text class="action-name">历史记录</text>
+        <text class="action-desc">查看批改记录</text>
+      </view>
+
+      <!-- 分享 -->
+      <view class="action-item" bindtap="onShare">
+        <view class="action-icon share">
+          <text class="icon-text">🔗</text>
+        </view>
+        <text class="action-name">分享好友</text>
+        <text class="action-desc">邀请得好礼</text>
+      </view>
+
+      <!-- 积分 -->
+      <view class="action-item" bindtap="onPoints">
+        <view class="action-icon points">
+          <text class="icon-text">🎁</text>
+        </view>
+        <text class="action-name">积分商城</text>
+        <text class="action-desc">兑换好礼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近批改 -->
+  <view class="recent-section">
+    <view class="section-header">
+      <text class="section-title">最近批改</text>
+      <view class="view-all" bindtap="onHistory">
+        <text>查看全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="essay-list">
+      <view 
+        class="essay-card"
+        wx:for="{{recentList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onViewDetail"
+      >
+        <view class="essay-header">
+          <text class="essay-title">{{item.title}}</text>
+          <view class="essay-score">
+            <text class="score-num">{{item.score}}</text>
+            <text class="score-label">分</text>
+          </view>
+        </view>
+        <text class="essay-content">{{item.content}}</text>
+        <view class="essay-footer">
+          <text class="essay-date">{{item.date}}</text>
+          <view class="essay-actions">
+            <text class="status-tag {{item.status === '已批改' ? 'corrected' : 'pending'}}">{{item.status}}</text>
+            <view 
+              class="correct-btn"
+              data-id="{{item.id}}"
+              catchtap="onCorrect"
+            >
+              <text>一键批改</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{recentList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">还没有批改记录</text>
+      <custom-button
+        type="primary"
+        size="normal"
+        text="去上传作文"
+        bindtap="onUpload"
+        customStyle="margin-top: 30rpx;"
+      />
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="share-section">
+    <button class="share-btn" open-type="share">
+      <text class="share-icon">🎉</text>
+      <text class="share-text">分享给好友，一起提升写作能力</text>
+    </button>
+  </view>
+</view>

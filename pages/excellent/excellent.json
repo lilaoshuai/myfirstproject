@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "优秀作文",
+  "usingComponents": {
+    "pagination": "/components/pagination/pagination"
+  }
+}

@@ -1,0 +1,100 @@
+<view class="upload-container">
+  <!-- 上传类型选择 -->
+  <view class="upload-type-section" wx:if="{{!uploadType}}">
+    <view class="section-title">选择上传方式</view>
+    <view class="type-grid">
+      <view class="type-item" bindtap="selectType" data-type="text">
+        <view class="type-icon text">📝</view>
+        <text class="type-name">文字输入</text>
+        <text class="type-desc">直接输入作文内容</text>
+      </view>
+      <view class="type-item" bindtap="selectType" data-type="photo">
+        <view class="type-icon photo">📷</view>
+        <text class="type-name">拍照上传</text>
+        <text class="type-desc">拍摄作文照片</text>
+      </view>
+      <view class="type-item" bindtap="selectType" data-type="document">
+        <view class="type-icon document">📄</view>
+        <text class="type-name">文档导入</text>
+        <text class="type-desc">从文件导入</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字输入表单 -->
+  <view class="form-section" wx:if="{{uploadType === 'text' || uploadType === 'photo'}}">
+    <!-- 标题输入 -->
+    <view class="form-group">
+      <text class="label">作文标题 <text class="required">*</text></text>
+      <input 
+        class="input-field"
+        placeholder="请输入作文标题"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <!-- 内容输入 -->
+    <view class="form-group">
+      <view class="label-row">
+        <text class="label">作文内容</text>
+        <text class="word-count">{{wordCount}} 字</text>
+      </view>
+      <textarea 
+        class="textarea-field"
+        placeholder="请输入或粘贴作文内容..."
+        maxlength="5000"
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-group" wx:if="{{uploadType === 'photo' || images.length > 0}}">
+      <text class="label">作文照片</text>
+      <view class="image-list">
+        <view 
+          class="image-item"
+          wx:for="{{images}}"
+          wx:key="index"
+        >
+          <image 
+            class="uploaded-img"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-url="{{item}}"
+          />
+          <view 
+            class="delete-btn"
+            data-index="{{index}}"
+            catchtap="deleteImage"
+          >
+            <text>×</text>
+          </view>
+        </view>
+        <view class="add-image" bindtap="chooseImage">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <custom-button
+        type="default"
+        size="large"
+        text="返回"
+        bindtap="onCancel"
+      />
+      <custom-button
+        type="primary"
+        size="large"
+        loading="{{loading}}"
+        text="提交批改"
+        bindtap="onSubmit"
+      />
+    </view>
+  </view>
+</view>

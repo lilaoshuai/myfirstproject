@@ -1,0 +1,516 @@
+/* 批改页面容器 */
+.correction-container {
+  padding: 30rpx;
+  padding-bottom: 50rpx;
+}
+
+/* 作文内容区 */
+.essay-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 16rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.icon-label {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.essay-content {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.content-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* 批改中状态 */
+.correcting-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 80rpx 50rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.correcting-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.correcting-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.correcting-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 50rpx;
+}
+
+.correcting-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+/* 加载状态 */
+.loading-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 80rpx 50rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-animation {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.ai-avatar {
+  font-size: 80rpx;
+  margin-right: 20rpx;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 12rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  background: #4A90D9;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.loading-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.loading-subtext {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 批改结果区 */
+.result-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+/* 评分卡片 */
+.score-card {
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(74, 144, 217, 0.3);
+}
+
+.score-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 50rpx;
+}
+
+.score-circle {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 8rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.score-circle.excellent {
+  border-color: #52C41A;
+}
+
+.score-circle.good {
+  border-color: #FFD700;
+}
+
+.score-circle.normal {
+  border-color: #FAAD14;
+}
+
+.score-num {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.score-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.score-detail {
+  flex: 1;
+}
+
+.dimension-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.dimension-item:last-child {
+  margin-bottom: 0;
+}
+
+.dim-name {
+  width: 120rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dim-bar {
+  flex: 1;
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6rpx;
+  margin: 0 20rpx;
+  overflow: hidden;
+}
+
+.dim-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 6rpx;
+  transition: width 0.5s ease;
+}
+
+.dim-score {
+  width: 50rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fff;
+  text-align: right;
+}
+
+/* 标签页 */
+.tabs-section {
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.tab-header {
+  display: flex;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  color: #4A90D9;
+  font-weight: 600;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #4A90D9;
+  border-radius: 2rpx;
+}
+
+.tab-content {
+  padding: 30rpx;
+}
+
+.tab-panel {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.comment-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* 亮点区域 */
+.highlight-section {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.highlight-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.sentence-item {
+  background: #f6ffed;
+  border-left: 6rpx solid #52C41A;
+  padding: 20rpx;
+  border-radius: 0 12rpx 12rpx 0;
+}
+
+.quote {
+  color: #52C41A;
+  font-size: 32rpx;
+}
+
+.sentence-text {
+  font-size: 28rpx;
+  color: #333;
+  font-style: italic;
+}
+
+/* 维度卡片 */
+.dimension-card {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.dim-score-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 10rpx 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.dim-comment {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* 错误纠正 */
+.error-section {
+  margin-top: 30rpx;
+}
+
+.error-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.error-item {
+  background: #fff2f0;
+  border: 2rpx solid #ffccc7;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.error-type {
+  display: inline-block;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.error-word {
+  font-size: 28rpx;
+  color: #ff4d4f;
+  text-decoration: line-through;
+}
+
+.error-arrow {
+  font-size: 24rpx;
+  color: #999;
+  margin: 0 16rpx;
+}
+
+.correct-word {
+  font-size: 28rpx;
+  color: #52C41A;
+  font-weight: 600;
+}
+
+.error-explain {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 建议区域 */
+.suggestion-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+
+.suggestion-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.suggestion-num {
+  width: 44rpx;
+  height: 44rpx;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 操作区域 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+}
+
+.share-btn {
+  flex: 1;
+  height: 80rpx;
+  background: linear-gradient(135deg, #FAAD14 0%, #FFC53D 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.action-section custom-button {
+  width: 200rpx;
+}

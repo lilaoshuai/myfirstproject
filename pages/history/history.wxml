@@ -1,0 +1,106 @@
+<view class="history-container">
+  <!-- 统计信息 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-num">{{totalItems}}</text>
+      <text class="stat-label">总篇数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{correctedCount}}</text>
+      <text class="stat-label">已批改</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{averageScore}}</text>
+      <text class="stat-label">平均分</text>
+    </view>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="history-list">
+    <view class="list-header">
+      <text class="list-title">批改记录</text>
+      <text class="list-subtitle">共 {{totalItems}} 条</text>
+    </view>
+
+    <!-- 刷新按钮 -->
+    <view class="refresh-bar" bindtap="onRefresh">
+      <text class="refresh-icon">🔄</text>
+      <text class="refresh-text">{{refreshing ? '刷新中...' : '点击刷新'}}</text>
+    </view>
+
+    <!-- 作文卡片列表 -->
+    <view class="essay-list">
+      <view 
+        class="essay-card"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onViewDetail"
+      >
+        <view class="card-main">
+          <view class="essay-info">
+            <text class="essay-title">{{item.title}}</text>
+            <text class="essay-content">{{item.content}}</text>
+            <view class="essay-meta">
+              <text class="essay-date">{{item.date}}</text>
+              <view class="essay-status">
+                <text class="status-dot {{item.status === '已批改' ? 'corrected' : 'pending'}}"></text>
+                <text class="status-text">{{item.status}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="essay-score-section">
+            <view class="score-circle {{item.score >= 90 ? 'excellent' : item.score >= 80 ? 'good' : 'normal'}}">
+              <text class="score-value">{{item.score}}</text>
+            </view>
+            <text class="score-label">综合评分</text>
+          </view>
+        </view>
+        <view class="card-actions">
+          <view class="action-btn delete" data-id="{{item.id}}" catchtap="onDelete">
+            <text>删除</text>
+          </view>
+          <view 
+            class="action-btn correct"
+            data-id="{{item.id}}"
+            catchtap="onCorrect"
+          >
+            <text>{{item.status === '已批改' ? '查看批改' : '一键批改'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-title">暂无批改记录</text>
+      <text class="empty-desc">快去上传你的第一篇作文吧</text>
+      <custom-button
+        type="primary"
+        size="normal"
+        text="去上传"
+        bindtap="goUpload"
+        customStyle="margin-top: 30rpx;"
+      />
+    </view>
+
+    <!-- 分页组件 -->
+    <pagination
+      wx:if="{{!loading && list.length > 0 && totalPages > 1}}"
+      current="{{currentPage}}"
+      total="{{totalPages}}"
+      totalItems="{{totalItems}}"
+      pageSize="{{pageSize}}"
+      bindchange="onPageChange"
+    />
+  </view>
+</view>

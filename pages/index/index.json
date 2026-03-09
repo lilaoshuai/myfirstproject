@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "AI作文批改",
+  "usingComponents": {
+    "custom-button": "/components/button/button"
+  }
+}

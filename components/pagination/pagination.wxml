@@ -1,0 +1,34 @@
+<view class="pagination">
+  <!-- 上一页 -->
+  <view 
+    class="page-btn prev {{current <= 1 ? 'disabled' : ''}}"
+    bindtap="onPrev"
+  >
+    <text class="arrow">‹</text>
+  </view>
+
+  <!-- 页码列表 -->
+  <view class="page-list">
+    <block wx:for="{{pages}}" wx:key="index">
+      <!-- 普通页码 -->
+      <view 
+        wx:if="{{item.type === 'page'}}"
+        class="page-num {{current === item.value ? 'active' : ''}}"
+        data-page="{{item.value}}"
+        bindtap="onPageTap"
+      >
+        {{item.value}}
+      </view>
+      <!-- 省略号 -->
+      <view wx:else class="ellipsis">...</view>
+    </block>
+  </view>
+
+  <!-- 下一页 -->
+  <view 
+    class="page-btn next {{current >= total ? 'disabled' : ''}}"
+    bindtap="onNext"
+  >
+    <text class="arrow">›</text>
+  </view>
+</view>

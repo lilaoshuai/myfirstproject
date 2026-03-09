@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "上传作文",
+  "usingComponents": {
+    "custom-button": "/components/button/button"
+  }
+}

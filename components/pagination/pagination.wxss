@@ -1,0 +1,83 @@
+/* 分页容器 */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 20rpx;
+  background: #fff;
+}
+
+/* 上一页/下一页按钮 */
+.page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+  margin: 0 10rpx;
+  transition: all 0.3s ease;
+}
+
+.page-btn:active:not(.disabled) {
+  background: #e0e0e0;
+  transform: scale(0.95);
+}
+
+.page-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #666;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 页码列表 */
+.page-list {
+  display: flex;
+  align-items: center;
+}
+
+/* 页码 */
+.page-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64rpx;
+  height: 64rpx;
+  padding: 0 16rpx;
+  margin: 0 8rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  background: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.page-num:active {
+  background: #e0e0e0;
+  transform: scale(0.95);
+}
+
+.page-num.active {
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 217, 0.3);
+}
+
+/* 省略号 */
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  color: #999;
+  font-size: 24rpx;
+}

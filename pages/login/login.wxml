@@ -1,0 +1,75 @@
+<view class="login-container">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo">
+      <text class="logo-icon">✍️</text>
+    </view>
+    <text class="app-name">AI作文批改</text>
+    <text class="app-slogan">智能批改 · 精准点评 · 快速提分</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-title">手机号登录</view>
+    
+    <!-- 手机号输入 -->
+    <view class="input-group">
+      <view class="input-icon">📱</view>
+      <input 
+        class="input-field"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        placeholder-class="placeholder"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <!-- 验证码输入 -->
+    <view class="input-group">
+      <view class="input-icon">🔐</view>
+      <input 
+        class="input-field code-input"
+        type="number"
+        maxlength="6"
+        placeholder="请输入验证码"
+        placeholder-class="placeholder"
+        value="{{code}}"
+        bindinput="onCodeInput"
+      />
+      <view 
+        class="code-btn {{countdown > 0 ? 'disabled' : ''}}"
+        bindtap="sendCode"
+      >
+        {{countdown > 0 ? countdown + 's' : '获取验证码'}}
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <custom-button
+      type="primary"
+      size="large"
+      block
+      loading="{{loading}}"
+      text="登录"
+      bindtap="onLogin"
+      customStyle="margin-top: 60rpx;"
+    />
+
+    <!-- 协议说明 -->
+    <view class="agreement">
+      <text class="agreement-text">登录即表示您同意</text>
+      <text class="agreement-link">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-decoration">
+    <view class="decoration-line"></view>
+    <text class="decoration-text">AI 智能批改 让写作更简单</text>
+    <view class="decoration-line"></view>
+  </view>
+</view>

@@ -1,0 +1,175 @@
+<view class="correction-container">
+  <!-- 作文内容区 -->
+  <view class="essay-section">
+    <view class="section-header">
+      <text class="section-title">{{essay.title}}</text>
+      <view class="header-actions">
+        <view class="action-icon" bindtap="onRead">
+          <text class="icon">{{reading ? '🔊' : '🔈'}}</text>
+          <text class="icon-label">{{reading ? '朗读中' : '朗读'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="essay-content">
+      <text class="content-text">{{essay.content}}</text>
+    </view>
+  </view>
+
+  <!-- 批改中状态 -->
+  <view class="correcting-section" wx:if="{{!correction && !loading}}">
+    <view class="correcting-icon">🤖</view>
+    <text class="correcting-title">AI 智能批改</text>
+    <text class="correcting-desc">点击下方按钮，AI将为您进行全方位的作文批改</text>
+    <custom-button
+      type="primary"
+      size="large"
+      text="一键批改"
+      bindtap="onCorrect"
+    />
+    <text class="correcting-tip">消耗 10 积分</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-animation">
+      <view class="ai-avatar">🤖</view>
+      <view class="loading-dots">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+    </view>
+    <text class="loading-text">AI 正在认真批改中...</text>
+    <text class="loading-subtext">正在分析文章结构、语言表达、内容立意</text>
+  </view>
+
+  <!-- 批改结果 -->
+  <view class="result-section" wx:if="{{correction}}">
+    <!-- 总评分 -->
+    <view class="score-card">
+      <view class="score-main">
+        <view class="score-circle {{correction.score >= 90 ? 'excellent' : correction.score >= 80 ? 'good' : 'normal'}}">
+          <text class="score-num">{{correction.score}}</text>
+        </view>
+        <text class="score-label">综合评分</text>
+      </view>
+      <view class="score-detail">
+        <view class="dimension-item">
+          <text class="dim-name">内容立意</text>
+          <view class="dim-bar">
+            <view class="dim-fill" style="width: {{correction.dimensions.content.score}}%"></view>
+          </view>
+          <text class="dim-score">{{correction.dimensions.content.score}}</text>
+        </view>
+        <view class="dimension-item">
+          <text class="dim-name">语言表达</text>
+          <view class="dim-bar">
+            <view class="dim-fill" style="width: {{correction.dimensions.language.score}}%"></view>
+          </view>
+          <text class="dim-score">{{correction.dimensions.language.score}}</text>
+        </view>
+        <view class="dimension-item">
+          <text class="dim-name">文章结构</text>
+          <view class="dim-bar">
+            <view class="dim-fill" style="width: {{correction.dimensions.structure.score}}%"></view>
+          </view>
+          <text class="dim-score">{{correction.dimensions.structure.score}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评价标签 -->
+    <view class="tabs-section">
+      <view class="tab-header">
+        <view 
+          class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+          wx:for="{{tabs}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onTabChange"
+        >
+          {{item.name}}
+        </view>
+      </view>
+      <view class="tab-content">
+        <!-- 总体评价 -->
+        <view wx:if="{{activeTab === 'overall'}}" class="tab-panel">
+          <text class="comment-text">{{correction.overallComment}}</text>
+          
+          <!-- 优点 -->
+          <view class="highlight-section" wx:if="{{correction.goodSentences.length > 0}}">
+            <text class="highlight-title">👍 精彩语句</text>
+            <view class="sentence-list">
+              <view class="sentence-item" wx:for="{{correction.goodSentences}}" wx:key="index">
+                <text class="quote">"</text>
+                <text class="sentence-text">{{item}}</text>
+                <text class="quote">"</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 各维度评价 -->
+        <view wx:if="{{activeTab === 'content'}}" class="tab-panel">
+          <view class="dimension-card">
+            <view class="dim-score-badge">{{correction.dimensions.content.score}}分</view>
+            <text class="dim-comment">{{correction.dimensions.content.comment}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{activeTab === 'language'}}" class="tab-panel">
+          <view class="dimension-card">
+            <view class="dim-score-badge">{{correction.dimensions.language.score}}分</view>
+            <text class="dim-comment">{{correction.dimensions.language.comment}}</text>
+          </view>
+          <!-- 错误纠正 -->
+          <view class="error-section" wx:if="{{correction.errors.length > 0}}">
+            <text class="error-title">⚠️ 错误纠正</text>
+            <view class="error-list">
+              <view class="error-item" wx:for="{{correction.errors}}" wx:key="index">
+                <view class="error-type">{{item.type}}</view>
+                <view class="error-content">
+                  <text class="error-word">{{item.original}}</text>
+                  <text class="error-arrow">→</text>
+                  <text class="correct-word">{{item.suggestion}}</text>
+                </view>
+                <text class="error-explain">{{item.explanation}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{activeTab === 'structure'}}" class="tab-panel">
+          <view class="dimension-card">
+            <view class="dim-score-badge">{{correction.dimensions.structure.score}}分</view>
+            <text class="dim-comment">{{correction.dimensions.structure.comment}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 改进建议 -->
+    <view class="suggestion-section">
+      <text class="suggestion-title">💡 改进建议</text>
+      <view class="suggestion-list">
+        <view class="suggestion-item" wx:for="{{correction.suggestions}}" wx:key="index">
+          <text class="suggestion-num">{{index + 1}}</text>
+          <text class="suggestion-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="share-btn" open-type="share">
+        <text>分享给好友</text>
+      </button>
+      <custom-button
+        type="default"
+        size="normal"
+        text="重新批改"
+        bindtap="onRecorrect"
+      />
+    </view>
+  </view>
+</view>

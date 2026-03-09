@@ -1,0 +1,14 @@
+<button 
+  class="custom-btn {{type}} {{size}} {{block ? 'block' : ''}} {{disabled ? 'disabled' : ''}} {{loading ? 'loading' : ''}}"
+  style="{{customStyle}}"
+  disabled="{{disabled || loading}}"
+  bindtap="onTap"
+>
+  <view class="btn-content">
+    <view wx:if="{{loading}}" class="loading-icon">
+      <view class="spinner"></view>
+    </view>
+    <text class="btn-text">{{text}}</text>
+    <slot></slot>
+  </view>
+</button>
